@@ -1,10 +1,11 @@
-// ORDER ECHO r18 rendering (hybrid leap on r16: r16 legibility kept
-// — name+HP plates, distinct terrain colours, EXACT FORECAST maths,
-// un-compressed terrain chips, big-eyed silhouettes, CHAIN FORECAST —
-// while the PANEL is cut instead of the board: PLAN in 4 lines,
-// ENEMY INTENTS in 2 lines, chain + WHY at larger type, no priced
-// number dropped; one accent ring + T-2 badge on Joss only, conduct
-// link thin with no per-hop rings, no overlay sentences on tiles).
+// ORDER ECHO r19 rendering (C4 cohesion leap on r18: every r18
+// layout/text/number/plate frozen; only board cohesion changes —
+// terrain recoloured into ONE saturated deep teal-slate palette
+// family, distinct by tint + icon, never pastel-mismatched and
+// never washed mute; every scattered aim line / status ring /
+// ghost outline / chain ring removed so the single gold T-2 ring
+// + badge on Joss is the only ring on the board; the DECIDE line
+// shortened so it cannot reach the panel edge).
 // Board 720x594 =
 // 65% of the 1024x640 sheet, nameplates only, no tags on tiles, one
 // side panel at large type: itemised NO-MISS forecast with the combo
@@ -286,14 +287,8 @@ function drawBackdrop(st) {
     poly([[tx0 - 6, 400 - th0], [tx0 + tw0 / 2, 400 - th0 - 28], [tx0 + tw0 + 6, 400 - th0]], 'rgba(9,32,42,0.45)');
     circ(tx0 + tw0 / 2, 400 - th0 + 18, 6, 'rgba(255,214,112,0.55)');
   }
-  for (const [rx, ry, r, col] of [[84, 52, 20, 'rgba(127,200,220,0.55)'],
-      [664, 60, 15, 'rgba(224,170,255,0.6)'], [596, 34, 10, 'rgba(255,214,112,0.55)'],
-      [180, 30, 11, 'rgba(255,214,112,0.4)']]) {
-    ctx.beginPath(); ctx.ellipse(rx, ry, r, r * 0.42, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = col; ctx.lineWidth = 3.5; ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(rx, ry, r * 0.55, r * 0.23, 0, 0, Math.PI * 2);
-    ctx.lineWidth = 2.2; ctx.stroke();
-  }
+  // r19: no floating rings in the sky either — one calm backdrop,
+  // the gold T-2 ring on Joss is the only ring anywhere on the sheet.
   // Table shadow under the whole board.
   poly([[86, 118], [726, 118], [692, 596], [26, 596]], 'rgba(0,0,0,0.35)');
   ctx.restore();
@@ -302,9 +297,25 @@ function drawTile(st, x, y) {
   const t = TERRAINS[st.terrain[y][x]];
   const [bx, by] = tileTop(st, x, y);
   const d = tileDepth(t);
-  // Saturated terrain, barely lightened: meadow stays green, shallows
-  // stay blue, forest stays deep — a bright readable grid, not pastel.
-  const top = mix(t.color, '#f4ecd2', t.name === 'Shallows' ? 0.10 : ((x + y) % 2 ? 0.34 : 0.24));
+  // r19 cohesion: ONE saturated deep teal-slate palette family for
+  // every terrain — hue stays in the teal/emerald/slate band, tiles
+  // differ by lightness + icon (forest deep emerald + pines, wet
+  // saturated blue-teal + waves, bell teal + gold bell, hush pale
+  // slate + muted-bell mark), never r18's mismatched pastel hues
+  // and never a washed-out mute. Checker step is a whisper, so the
+  // board reads as one surface with clear height stacks.
+  const FAMILY = {
+    'Meadow': '#2f9e6e', 'High Ground': '#55b06a', 'Forest': '#14663f',
+    'Ruins': '#4f7d7a', 'Shallows': '#1287b8', 'Ember Field': '#17685c',
+    'Frost Shelf': '#7fc4c9', 'Bell Stone': '#1b8a7d',
+    'Hush Tiles': '#93a8a4', 'Mirror Sand': '#4da88f',
+    'Thorn Patch': '#1e7a4a', 'Storm Ridge': '#3d6e8c',
+    'Old Road': '#5b8f7b', 'Sunken Court': '#2c6e7f',
+    'Echo Well': '#256d85', 'Salt Flat': '#a8c8bc',
+    'Gate Threshold': '#477a72', 'Choir Steps': '#33806e',
+  };
+  const base = FAMILY[t.name] || '#2c7a68';
+  const top = (x + y) % 2 ? mix(base, '#06231e', 0.10) : base;
   // Front + side faces of the extruded block, then the top.
   poly([[bx, by + P], [bx + P, by + P], [bx + P, by + P + d], [bx, by + P + d]],
     shade(top, 0.62));
@@ -325,10 +336,10 @@ function drawTile(st, x, y) {
             [cx + ox + 8 * s, cy + oy - 16 * s]], '#22a355');
     }
   } else if (t.name === 'Ruins' || t.name === 'Gate Threshold') {
-    poly([[cx - 20, cy + 12], [cx - 20, cy - 8], [cx - 6, cy - 8], [cx - 6, cy + 12]], '#8a7a5c');
-    poly([[cx - 20, cy - 8], [cx - 13, cy - 15], [cx + 1, cy - 15], [cx - 6, cy - 8]], '#a8946e');
-    poly([[cx + 8, cy + 14], [cx + 8, cy + 0], [cx + 22, cy + 0], [cx + 22, cy + 14]], '#7d6c4e');
-    poly([[cx + 8, cy + 0], [cx + 15, cy - 7], [cx + 29, cy - 7], [cx + 22, cy + 0]], '#97835f');
+    poly([[cx - 20, cy + 12], [cx - 20, cy - 8], [cx - 6, cy - 8], [cx - 6, cy + 12]], '#6b8f8a');
+    poly([[cx - 20, cy - 8], [cx - 13, cy - 15], [cx + 1, cy - 15], [cx - 6, cy - 8]], '#87a8a2');
+    poly([[cx + 8, cy + 14], [cx + 8, cy + 0], [cx + 22, cy + 0], [cx + 22, cy + 14]], '#587a75');
+    poly([[cx + 8, cy + 0], [cx + 15, cy - 7], [cx + 29, cy - 7], [cx + 22, cy + 0]], '#759a94');
   } else if (t.name === 'Shallows') {
     ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 2.6;
     for (const oy of [-8, 6, 18]) {
@@ -339,15 +350,15 @@ function drawTile(st, x, y) {
     poly([[cx - 24, cy - 4], [cx - 15, cy - 20], [cx - 6, cy - 4]], '#fff3c4');
   } else if (t.name === 'Echo Well') {
     ctx.beginPath(); ctx.ellipse(cx, cy + 6, 16, 9, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = '#e0aaff'; ctx.lineWidth = 3.2; ctx.stroke();
-    circ(cx, cy + 6, 4.5, '#e0aaff');
+    ctx.strokeStyle = '#7fe3f0'; ctx.lineWidth = 3.2; ctx.stroke();
+    circ(cx, cy + 6, 4.5, '#7fe3f0');
   } else if (t.name === 'Bell Stone') {
     poly([[cx - 17, cy + 10], [cx - 13, cy - 12], [cx - 3, cy - 12], [cx + 1, cy + 10]], '#ffd670', '#7a4d00');
     circ(cx - 8, cy + 13, 3.6, '#7a4d00');
   } else if (t.name === 'Hush Tiles') {
     // Muted bell: the echo fizzles here (priced once, in the panel).
-    circ(cx, cy + 8, 9, null, '#8a8272');
-    line(cx - 7, cy + 15, cx + 7, cy + 1, '#8a8272', 3);
+    circ(cx, cy + 8, 9, null, '#42554f');
+    line(cx - 7, cy + 15, cx + 7, cy + 1, '#42554f', 3);
   } else if (t.name === 'Ember Field') {
     poly([[cx - 14, cy - 4], [cx - 6, cy + 14], [cx - 14, cy + 18], [cx - 22, cy + 14]], '#ff8500');
     poly([[cx - 14, cy + 4], [cx - 9, cy + 14], [cx - 14, cy + 17], [cx - 19, cy + 14]], '#ffd670');
@@ -362,21 +373,9 @@ function drawBoard(st) {
   // Blocks back-to-front is wrong for raised faces: front rows first,
   // so a tall back block's front face correctly occludes the row ahead.
   for (let y = H - 1; y >= 0; y--) for (let x = 0; x < W; x++) drawTile(st, x, y);
-  // Echo ghost previews: outlines on block tops, never burying them.
-  // The deadly friendly-fire echo gets a thick red DASHED ring — the
-  // one visual alarm on the board, no text tag needed.
-  for (const g of ghosts) {
-    const [bx, by] = tileTop(st, g.x, g.y);
-    if (g.friendly)
-      blockTop(bx, by, 3, 'rgba(220,40,50,0.14)', '#ff4757', 5, [10, 6]);
-    else
-      blockTop(bx, by, 4, 'rgba(40,110,230,0.05)', 'rgba(160,215,255,0.75)', 2);
-  }
-  // Aim burst: gold outlines on the blocks the order hits now.
-  if (fc) for (const t of fc.tiles) {
-    const [bx, by] = tileTop(st, t.x, t.y);
-    blockTop(bx, by, 9, null, '#ffb703', 3.2);
-  }
+  // r19: no ghost outlines, no aim-burst squares on tiles — the
+  // panel prices every landing; the board stays one clean surface
+  // whose only ring is the gold T-2 ring on Joss (drawn below).
   // Figures stand on block tops, front rows overlapping back rows.
   const plates = [];
   const units = st.units.filter(u => u.hp > 0)
@@ -386,15 +385,8 @@ function drawBoard(st) {
     const cx = bx + 36, feet = by + 59;
     const s = u.boss ? 2.30 : 1.86; // big creature silhouettes, boss dominant
     const cy = feet - 21 * s;
-    ctx.beginPath(); ctx.ellipse(cx, feet + 2, u.boss ? 40 : 29, u.boss ? 12 : 9, 0, 0, Math.PI * 2);
-    ctx.fillStyle = u.boss ? 'rgba(155,60,200,0.30)' : u.side === 'hero' ? 'rgba(46,204,113,0.30)' : 'rgba(230,57,70,0.30)';
-    ctx.fill();
-    ctx.strokeStyle = u.boss ? '#e0aaff' : u.side === 'hero' ? '#7bf0a8' : '#ff8fa0';
-    ctx.lineWidth = u.boss ? 4 : 3; ctx.stroke();
-    if (u.id === st.selected) {
-      ctx.beginPath(); ctx.ellipse(cx, feet + 2, 32, 10.5, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = '#ffb703'; ctx.lineWidth = 4.5; ctx.stroke();
-    }
+    // r19: no per-unit status/base rings and no selected ring —
+    // silhouettes + nameplates carry identity; one ring total.
     drawFigure(u, cx, cy, s);
     // Nameplate only — name + HP, HP bar under it. Nothing else is
     // written on the board; every price lives once in the panel.
@@ -404,30 +396,8 @@ function drawBoard(st) {
     const plateY = byy + ({ 'Echo Archer': -10, 'Bell Wraith': 8 }[u.name] || 0);
     plates.push({ u, bw, plateX, plateY });
   }
-  // CHAIN FORECAST made visible: one dashed conduct link from the
-  // echo landing (Joss) through wet ground to the Archer, then the
-  // bell ring on to Wraith and Imp. Rings only, no text on tiles;
-  // the panel prices every hop.
-  if (fc && fc.chainEcho && st.screen === 'battle') {
-    const centre = tileTop(st, fc.chainEcho.centre.x, fc.chainEcho.centre.y);
-    const pts = [[centre[0] + 36, centre[1] + 50]];
-    for (const s of fc.chain) {
-      const [bx, by] = tileTop(st, s.unit.x, s.unit.y);
-      pts.push([bx + 36, by + 50]);
-      ctx.beginPath(); ctx.ellipse(bx + 36, by + 54, 34, 9, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = s.hop === 1 ? '#0891b2' : 'rgba(8,145,178,0.8)';
-      ctx.lineWidth = s.hop === 1 ? 5 : 4;
-      ctx.stroke();
-    }
-    ctx.beginPath();
-    ctx.moveTo(pts[0][0], pts[0][1]);
-    // Joss -> Archer -> Wraith is the spine; Archer -> Imp branches.
-    const order = [0, 1, 2];
-    for (const i of order) if (pts[i]) ctx.lineTo(pts[i][0], pts[i][1]);
-    if (pts[3]) { ctx.moveTo(pts[1][0], pts[1][1]); ctx.lineTo(pts[3][0], pts[3][1]); }
-    ctx.strokeStyle = 'rgba(8,145,178,0.95)'; ctx.lineWidth = 3.5;
-    ctx.setLineDash([7, 5]); ctx.stroke(); ctx.setLineDash([]);
-  }
+  // r19: CHAIN FORECAST lives in the panel, priced hop by hop —
+  // no conduct lines or per-hop rings scattered across the board.
   // Nameplates last, on top of every figure: big silhouettes must
   // never swallow a plate. Name + HP + bar, nothing else on tiles.
   for (const { u, bw, plateX, plateY } of plates) {
@@ -453,13 +423,8 @@ function drawBoard(st) {
   const deadly = ghosts.find(g => g.friendly && g.echo.skill === 'Fireball');
   if (deadly && st.screen === 'battle') {
     const [bx, by] = tileTop(st, deadly.x, deadly.y);
-    // Red dashed target ring at Joss's feet, drawn over the figures
-    // so the echo's landing spot cannot be missed.
-    ctx.beginPath(); ctx.ellipse(bx + 36, by + 54, 36, 9, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = '#ff4757'; ctx.lineWidth = 4.5;
-    ctx.setLineDash([9, 6]); ctx.stroke(); ctx.setLineDash([]);
-    // r18 board depth cue: ONE solid accent ring + T-2 badge on Joss
-    // only, so the echo landing reads on the map, not just the panel.
+    // r19: ONE solid gold ring + T-2 badge on Joss only — the single
+    // ring on the whole board, so the echo landing cannot be missed.
     ctx.beginPath(); ctx.ellipse(bx + 36, by + 54, 44, 11.5, 0, 0, Math.PI * 2);
     ctx.strokeStyle = '#ffd670'; ctx.lineWidth = 3.5; ctx.stroke();
     rr(bx + 52, by - 52, 38, 20, 9, '#c81e2b', '#fff');
@@ -576,7 +541,7 @@ function drawRight(st) {
     tx(String(val), cxp + 22.5, 223, 11.5, '#14213d', true, 'center');
   });
   // PLAN in 4 lines total: this label + one line per priced option.
-  tx('DECIDE \u2014 terrain prices the echo \u2191', X, 238, 12, '#7a4d00', true);
+  tx('DECIDE \u2014 terrain-priced \u2191', X, 238, 12, '#7a4d00', true);
   const opts = [
     ['1  LET IT FIRE', 'kill 2 now \u00B7 Joss 24 \u2192 6 HP in 2 turns', '#fde2e4', '#c81e2b'],
     ['2  CANCEL ECHO', 'pay 9 HP now \u00B7 Joss keeps 24/24 HP', '#e7f6ec', '#2e7d4f'],
